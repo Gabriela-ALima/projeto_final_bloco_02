@@ -30,11 +30,14 @@ export class CategoriaController {
         return this.categoriaService.create(categoria);
     }
 
-    @Put()
+    @Put('/:id')
     @HttpCode(HttpStatus.OK)
-    update(@Body() categoria:Categoria):Promise<Categoria>{
-        return this.categoriaService.update(categoria);
+    update(@Param('id', ParseIntPipe) id: number,
+    @Body() categoria: Categoria
+    ): Promise<Categoria> {
+    return this.categoriaService.update(id, categoria);
     }
+
 
     @Delete('/:id')
     @HttpCode(HttpStatus.NO_CONTENT)

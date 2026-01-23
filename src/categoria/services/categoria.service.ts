@@ -40,11 +40,15 @@ export class CategoriaService {
         return await this.categoriaRepository.save(categoria);
     }
 
-    async update(categoria:Categoria): Promise<Categoria>{
-        await this.findById(categoria.id)
+    async update(id: number, categoria: Categoria): Promise<Categoria> {
+        const categoriaExistente = await this.findById(id);
 
-        return await this.categoriaRepository.save(categoria);
+        categoriaExistente.nome = categoria.nome;
+        categoriaExistente.descricao = categoria.descricao;
+
+        return await this.categoriaRepository.save(categoriaExistente);
     }
+
 
     async delete(id: number): Promise<DeleteResult>{
         await this.findById(id)
